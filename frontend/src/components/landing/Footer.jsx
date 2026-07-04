@@ -64,12 +64,16 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-12 gap-10">
           {/* Brand */}
           <div className="col-span-2 md:col-span-4">
-            <a href="#top" className="inline-flex items-center gap-2 group" data-testid="footer-logo">
-              <span className="relative inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#0C4FAB] text-white font-display font-bold text-lg">
-                J
-                <span className="absolute -right-1 -bottom-1 w-2.5 h-2.5 rounded-full bg-[#3686E1] ring-2 ring-white" />
+            <a href="#top" className="inline-flex items-center gap-3 group" data-testid="footer-logo">
+              <span className="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-black overflow-hidden ring-1 ring-[#DCE6F4]">
+                <img
+                  src="https://customer-assets.emergentagent.com/job_jasa-terpercaya/artifacts/qskit4ai_jasago%20%282%29.png"
+                  alt="JasaGo — Solusi Cepat Service Anda"
+                  className="h-full w-auto max-w-none object-cover"
+                  style={{ transform: "scale(1.9)", transformOrigin: "18% 42%" }}
+                />
               </span>
-              <span className="font-display text-xl font-bold text-[#19507E]">
+              <span className="font-display text-2xl font-bold text-[#19507E]">
                 JasaGo
               </span>
             </a>

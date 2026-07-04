@@ -34,12 +34,16 @@ export default function Navbar() {
         <a
           href="#top"
           data-testid="nav-logo"
-          className="flex items-center gap-2 group"
+          className="flex items-center gap-2.5 group"
           aria-label="JasaGo — kembali ke atas"
         >
-          <span className="relative inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#0C4FAB] text-white font-display font-bold text-lg shadow-[0_6px_18px_-6px_rgba(12,79,171,0.55)]">
-            J
-            <span className="absolute -right-1 -bottom-1 w-2.5 h-2.5 rounded-full bg-[#3686E1] ring-2 ring-white" />
+          <span className="inline-flex items-center justify-center h-11 w-11 rounded-2xl bg-black overflow-hidden ring-1 ring-[#DCE6F4] shadow-[0_6px_18px_-6px_rgba(12,79,171,0.35)] transition-transform duration-300 group-hover:scale-[1.04]">
+            <img
+              src="https://customer-assets.emergentagent.com/job_jasa-terpercaya/artifacts/qskit4ai_jasago%20%282%29.png"
+              alt="JasaGo — Solusi Cepat Service Anda"
+              className="h-full w-auto max-w-none object-cover object-left"
+              style={{ transform: "scale(1.9)", transformOrigin: "18% 42%" }}
+            />
           </span>
           <span className="font-display text-xl font-bold tracking-tight text-[#19507E]">
             JasaGo
