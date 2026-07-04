@@ -87,7 +87,7 @@ export default function Hero() {
               className="inline-flex items-center gap-2 bg-white border border-[#DCE6F4] px-4 py-1.5 rounded-full font-body text-xs font-semibold tracking-wide text-[#0C4FAB]"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#3686E1] animate-pulse" />
-              Marketplace jasa terkelola — Medan &amp; sekitarnya
+              Layanan terkelola — Medan &amp; sekitarnya
             </motion.span>
 
             <motion.h1

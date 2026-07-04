@@ -64,21 +64,18 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-12 gap-10">
           {/* Brand */}
           <div className="col-span-2 md:col-span-4">
-            <a href="#top" className="inline-flex items-center gap-3 group" data-testid="footer-logo">
-              <span className="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-black overflow-hidden ring-1 ring-[#DCE6F4]">
-                <img
-                  src="https://customer-assets.emergentagent.com/job_jasa-terpercaya/artifacts/qskit4ai_jasago%20%282%29.png"
-                  alt="JasaGo — Solusi Cepat Service Anda"
-                  className="h-full w-auto max-w-none object-cover"
-                  style={{ transform: "scale(1.9)", transformOrigin: "18% 42%" }}
-                />
-              </span>
-              <span className="font-display text-2xl font-bold text-[#19507E]">
-                JasaGo
-              </span>
+            <a href="#top" className="inline-flex items-center group" data-testid="footer-logo">
+              <img
+                src="/jasago-logo.webp"
+                alt="JasaGo — Solusi Cepat Service Anda"
+                loading="lazy"
+                width="512"
+                height="152"
+                className="h-14 w-auto"
+              />
             </a>
             <p className="mt-5 font-body text-[15px] text-[#5165AF] leading-relaxed max-w-sm">
-              Marketplace jasa terkelola dengan satu harga transparan dan
+              Layanan rumah &amp; usaha dengan satu harga transparan dan
               pembayaran aman. Terpercaya sejak ketukan pertama.
             </p>
             <div className="mt-6 flex items-center gap-3">
