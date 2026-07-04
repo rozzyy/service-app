@@ -1,0 +1,22 @@
+{
+  "summary": "Frontend-only iteration 2 testing of JasaGo landing page motion polish + FloatingHelp. All 14 requested test cases passed. Verified scroll progress bar (scaleX transforms as user scrolls), Hero staggered reveals visible, LiveActivity chip rotates through events every ~3.8s (verified transition Sari->Ridho), all service cards show price chip 'HARGA ALL-IN MULAI Rp...', SocialProof count-up animates to final values (1.200+ / 4,9/5 / Medan) when scrolled into view, testimonial marquee with testimonial-1..3 present, FAQ toggling still works (data-state='open' after click), FloatingHelp toggle at bottom-left opens panel with WA/Call/Ajukan/Close links and closes correctly, navigation hero-cta-primary->/ajukan and placeholder-back-home->/ works, mobile 375px stacks properly with no horizontal scroll and floating help remains accessible (24px from left, 760y). No console/page errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Landing", "issues": ["Minor: framer-motion emits console warning 'Please ensure that the container has a non-static position...' for useScroll offset calc — cosmetic, no functional impact. Consider adding position:relative to the scroll container to silence."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Framer-motion useScroll warning about non-static container position — add relative/fixed positioning on the tracked container to eliminate the warning."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All iteration-2 additions verified working: ScrollProgress (data-testid='scroll-progress'), FloatingHelp (toggle/wa/call/ajukan/close), LiveActivity rotation, price chips on all 6 service cards, count-up metrics, testimonial-marquee with testimonial-1..3, FAQ Radix accordion. Note: section-hero and section-footer data-testid attributes are not set on those two sections (only the other 8 have data-testid section-*) — this matches iteration 1 and is not a regression."
+}

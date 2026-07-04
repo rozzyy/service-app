@@ -10,6 +10,8 @@ import JadiMitra from "@/components/landing/JadiMitra";
 import SocialProof from "@/components/landing/SocialProof";
 import FAQ from "@/components/landing/FAQ";
 import Footer from "@/components/landing/Footer";
+import ScrollProgress from "@/components/landing/ScrollProgress";
+import FloatingHelp from "@/components/landing/FloatingHelp";
 
 export default function LandingPage() {
   useEffect(() => {
@@ -34,6 +36,7 @@ export default function LandingPage() {
       data-testid="landing-page"
       className="min-h-screen bg-[#F6F8FC] text-[#19507E] antialiased"
     >
+      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />
@@ -47,6 +50,7 @@ export default function LandingPage() {
         <FAQ />
       </main>
       <Footer />
+      <FloatingHelp />
     </div>
   );
 }

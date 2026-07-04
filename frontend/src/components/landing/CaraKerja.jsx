@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { ClipboardList, Tag, ShieldCheck, Wrench } from "lucide-react";
 
 const STEPS = [
@@ -45,18 +46,46 @@ export default function CaraKerja() {
           </p>
         </div>
 
-        <ol className="mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+        <motion.ol
+          className="mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 relative"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.12 } },
+          }}
+        >
+          {/* Dotted connector line */}
+          <span
+            aria-hidden
+            className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-[2px] bg-[repeating-linear-gradient(to_right,#DCE6F4_0,#DCE6F4_6px,transparent_6px,transparent_12px)]"
+          />
+
           {STEPS.map((s, i) => (
-            <li
+            <motion.li
               key={s.title}
+              variants={{
+                hidden: { opacity: 0, y: 30 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
+              whileHover={{ y: -6 }}
+              transition={{ type: "spring", stiffness: 280, damping: 22 }}
               data-testid={`step-card-${i + 1}`}
-              className="jg-fade group relative bg-white border border-[#DCE6F4] rounded-3xl p-6 md:p-7 shadow-[0_4px_24px_-12px_rgba(12,79,171,0.12)] hover:shadow-[0_20px_40px_-18px_rgba(12,79,171,0.25)] hover:-translate-y-1 transition-all duration-300"
-              style={{ animationDelay: `${i * 0.08}s` }}
+              className="group relative bg-white border border-[#DCE6F4] rounded-3xl p-6 md:p-7 shadow-[0_4px_24px_-12px_rgba(12,79,171,0.12)] hover:shadow-[0_20px_40px_-18px_rgba(12,79,171,0.25)] hover:border-[#648ADA] transition-all duration-300"
             >
               <div className="flex items-start justify-between">
-                <span className="w-12 h-12 rounded-2xl bg-[#F6F8FC] border border-[#DCE6F4] flex items-center justify-center text-[#0C4FAB] group-hover:bg-[#0C4FAB] group-hover:text-white group-hover:border-[#0C4FAB] transition-all duration-300">
+                <motion.span
+                  whileHover={{ rotate: -8, scale: 1.06 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 15 }}
+                  className="w-12 h-12 rounded-2xl bg-[#F6F8FC] border border-[#DCE6F4] flex items-center justify-center text-[#0C4FAB] group-hover:bg-[#0C4FAB] group-hover:text-white group-hover:border-[#0C4FAB] transition-colors duration-300"
+                >
                   <s.Icon size={22} strokeWidth={2} />
-                </span>
+                </motion.span>
                 <span className="font-display font-bold text-4xl text-[#648ADA]/50 tabular-nums leading-none">
                   0{i + 1}
                 </span>
@@ -67,9 +96,9 @@ export default function CaraKerja() {
               <p className="mt-2 font-body text-[15px] text-[#5165AF] leading-relaxed">
                 {s.desc}
               </p>
-            </li>
+            </motion.li>
           ))}
-        </ol>
+        </motion.ol>
       </div>
     </section>
   );

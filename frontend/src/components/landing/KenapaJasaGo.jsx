@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { ShieldCheck, Eye, Lock, CheckCircle2 } from "lucide-react";
 
 const PILLARS = [
@@ -47,26 +48,48 @@ export default function KenapaJasaGo() {
             </p>
           </div>
 
-          <ol className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
-            {PILLARS.map((p, i) => (
-              <li
+          <motion.ol
+            className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.12 } },
+            }}
+          >
+            {PILLARS.map((p) => (
+              <motion.li
                 key={p.title}
+                variants={{
+                  hidden: { opacity: 0, y: 30 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
+                  },
+                }}
+                whileHover={{ y: -6 }}
+                transition={{ type: "spring", stiffness: 280, damping: 22 }}
                 data-testid={`pillar-${p.title.toLowerCase()}`}
-                className="jg-fade group bg-white border border-[#DCE6F4] rounded-3xl p-7 md:p-8 hover:border-[#648ADA] hover:-translate-y-1 hover:shadow-[0_24px_44px_-20px_rgba(12,79,171,0.28)] transition-all duration-300"
-                style={{ animationDelay: `${i * 0.08}s` }}
+                className="group bg-white border border-[#DCE6F4] rounded-3xl p-7 md:p-8 hover:border-[#648ADA] hover:shadow-[0_24px_44px_-20px_rgba(12,79,171,0.28)] transition-all duration-300"
               >
-                <span className="inline-flex w-12 h-12 rounded-2xl bg-gradient-to-br from-[#3686E1] to-[#0C4FAB] items-center justify-center text-white shadow-[0_10px_24px_-10px_rgba(12,79,171,0.6)]">
+                <motion.span
+                  whileHover={{ rotate: 8, scale: 1.05 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 15 }}
+                  className="inline-flex w-12 h-12 rounded-2xl bg-gradient-to-br from-[#3686E1] to-[#0C4FAB] items-center justify-center text-white shadow-[0_10px_24px_-10px_rgba(12,79,171,0.6)]"
+                >
                   <p.Icon size={22} strokeWidth={2.2} />
-                </span>
+                </motion.span>
                 <h3 className="mt-5 font-display font-bold text-2xl text-[#19507E]">
                   {p.title}
                 </h3>
                 <p className="mt-2 font-body text-[15px] text-[#5165AF] leading-relaxed">
                   {p.desc}
                 </p>
-              </li>
+              </motion.li>
             ))}
-          </ol>
+          </motion.ol>
         </div>
       </div>
     </section>
