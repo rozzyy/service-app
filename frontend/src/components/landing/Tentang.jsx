@@ -5,7 +5,7 @@ import {
   useTransform,
   useSpring,
 } from "framer-motion";
-import { Check } from "lucide-react";
+import { Check, ShieldCheck, BadgeCheck } from "lucide-react";
 
 export default function Tentang() {
   const ref = useRef(null);
@@ -35,7 +35,7 @@ export default function Tentang() {
       />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Editorial illustrated composition (no photos) */}
+          {/* Editorial "Piagam Kepercayaan" composition */}
           <motion.div
             className="lg:col-span-5 order-2 lg:order-1"
             style={{ y: yImage }}
@@ -45,89 +45,165 @@ export default function Tentang() {
             transition={{ duration: 1 }}
           >
             <div className="relative">
-              <div className="absolute -inset-4 md:-inset-6 rounded-[36px] bg-[#DCE6F4]/60 -z-0" />
-              <div className="relative rounded-[32px] overflow-hidden border border-[#DCE6F4] bg-gradient-to-br from-[#F6F8FC] via-white to-[#E9F0FB] h-[440px] sm:h-[540px]">
-                {/* dot grid */}
-                <svg aria-hidden className="absolute inset-0 w-full h-full opacity-40" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <pattern id="jg-t-dots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
-                      <circle cx="1.5" cy="1.5" r="1.5" fill="#648ADA" fillOpacity="0.35" />
-                    </pattern>
-                  </defs>
-                  <rect width="100%" height="100%" fill="url(#jg-t-dots)" />
-                </svg>
+              {/* Backdrop layer with soft blob */}
+              <div className="absolute -inset-6 md:-inset-8 rounded-[40px] bg-gradient-to-br from-[#3686E1]/12 via-[#648ADA]/8 to-transparent -z-0" />
+              <div
+                aria-hidden
+                className="absolute -top-8 -left-8 w-40 h-40 rounded-full bg-[#3686E1]/15 blur-3xl jg-blob-slow"
+              />
+              <div
+                aria-hidden
+                className="absolute -bottom-10 -right-8 w-52 h-52 rounded-full bg-[#0C4FAB]/12 blur-3xl jg-blob"
+              />
 
-                {/* Layered blueprint of a home */}
+              {/* Certificate card */}
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                className="relative bg-white rounded-[28px] border border-[#DCE6F4] shadow-[0_30px_70px_-30px_rgba(12,79,171,0.35)] overflow-hidden"
+              >
+                {/* Deco top strip */}
+                <div className="h-1.5 bg-gradient-to-r from-[#3686E1] via-[#0C4FAB] to-[#19507E]" />
+
+                {/* Guilloché-style concentric decoration (very subtle) */}
                 <svg
                   aria-hidden
-                  viewBox="0 0 260 220"
-                  className="absolute inset-0 w-full h-full p-8"
-                  preserveAspectRatio="xMidYMid meet"
+                  className="absolute -right-16 -top-10 w-56 h-56 opacity-[0.06]"
+                  viewBox="0 0 200 200"
                 >
-                  <defs>
-                    <linearGradient id="jg-t-house" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stopColor="#3686E1" stopOpacity="0.14" />
-                      <stop offset="1" stopColor="#0C4FAB" stopOpacity="0.06" />
-                    </linearGradient>
-                  </defs>
-                  {/* Ground */}
-                  <line x1="10" y1="196" x2="250" y2="196" stroke="#648ADA" strokeOpacity="0.45" strokeDasharray="4 6" />
-                  {/* House silhouette */}
-                  <path
-                    d="M130 32 L226 108 V190 A6 6 0 0 1 220 196 H40 A6 6 0 0 1 34 190 V108 Z"
-                    fill="url(#jg-t-house)"
-                    stroke="#0C4FAB"
-                    strokeOpacity="0.65"
-                    strokeWidth="1.6"
-                  />
-                  {/* Door */}
-                  <rect x="112" y="140" width="36" height="56" rx="4" stroke="#0C4FAB" strokeOpacity="0.7" strokeWidth="1.6" fill="none" />
-                  <circle cx="141" cy="170" r="1.5" fill="#0C4FAB" />
-                  {/* Windows */}
-                  <rect x="60" y="128" width="26" height="22" rx="3" stroke="#0C4FAB" strokeOpacity="0.55" strokeWidth="1.4" fill="none" />
-                  <line x1="73" y1="128" x2="73" y2="150" stroke="#0C4FAB" strokeOpacity="0.4" strokeWidth="1.2" />
-                  <line x1="60" y1="139" x2="86" y2="139" stroke="#0C4FAB" strokeOpacity="0.4" strokeWidth="1.2" />
-                  <rect x="174" y="128" width="26" height="22" rx="3" stroke="#0C4FAB" strokeOpacity="0.55" strokeWidth="1.4" fill="none" />
-                  <line x1="187" y1="128" x2="187" y2="150" stroke="#0C4FAB" strokeOpacity="0.4" strokeWidth="1.2" />
-                  <line x1="174" y1="139" x2="200" y2="139" stroke="#0C4FAB" strokeOpacity="0.4" strokeWidth="1.2" />
-                  {/* Chimney */}
-                  <rect x="176" y="52" width="16" height="26" fill="none" stroke="#0C4FAB" strokeOpacity="0.55" strokeWidth="1.4" />
-                  {/* Roof accent */}
-                  <path d="M130 32 L226 108" stroke="#0C4FAB" strokeOpacity="0.65" strokeWidth="2" />
-                  <path d="M130 32 L34 108" stroke="#0C4FAB" strokeOpacity="0.65" strokeWidth="2" />
+                  {[20, 40, 60, 80, 100].map((r) => (
+                    <circle key={r} cx="100" cy="100" r={r} fill="none" stroke="#0C4FAB" strokeWidth="1" />
+                  ))}
                 </svg>
 
-                {/* Overlaid text lockup */}
-                <div className="absolute top-6 left-6 right-6 flex items-start justify-between">
-                  <span className="inline-flex items-center gap-2 bg-white border border-[#DCE6F4] rounded-full px-3 py-1.5 shadow-sm">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3686E1]" />
-                    <span className="font-body text-[11px] font-semibold text-[#0C4FAB] uppercase tracking-widest">
-                      Rumah aman
-                    </span>
-                  </span>
-                  <span className="font-display text-[10px] uppercase tracking-widest text-[#5165AF]">
-                    01 / Kepercayaan
-                  </span>
+                <div className="p-7 sm:p-9">
+                  {/* Header row */}
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <p className="font-body text-[10.5px] uppercase tracking-[0.28em] text-[#3686E1] font-bold">
+                        Piagam kepercayaan
+                      </p>
+                      <p className="mt-2 font-display font-bold text-[#19507E] text-[22px] leading-tight tracking-tight">
+                        Janji JasaGo
+                        <br />
+                        untuk rumah Anda.
+                      </p>
+                    </div>
+                    {/* Seal */}
+                    <div className="relative shrink-0">
+                      <div className="absolute inset-0 rounded-full bg-[#3686E1]/10 blur-xl" />
+                      <div className="relative w-16 h-16 rounded-full border-2 border-dashed border-[#0C4FAB]/40 flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#3686E1] to-[#0C4FAB] flex items-center justify-center text-white shadow-[0_10px_20px_-8px_rgba(12,79,171,0.5)]">
+                          <ShieldCheck size={20} strokeWidth={2.4} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Checklist commitments */}
+                  <ul className="mt-7 space-y-3.5">
+                    {[
+                      { title: "Verifikasi identitas", desc: "KTP & alamat setiap teknisi tercatat." },
+                      { title: "Verifikasi keahlian", desc: "Portofolio & pengalaman diperiksa manual." },
+                      { title: "Escrow pembayaran", desc: "Dana ditahan sampai pekerjaan tuntas." },
+                      { title: "Garansi tuntas", desc: "Pengganti atau pengembalian dana penuh." },
+                    ].map((it, i) => (
+                      <motion.li
+                        key={it.title}
+                        initial={{ opacity: 0, x: -12 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.3 + i * 0.09, duration: 0.6 }}
+                        className="flex items-start gap-3"
+                      >
+                        <span className="mt-0.5 w-6 h-6 rounded-full bg-[#F6F8FC] border border-[#DCE6F4] flex items-center justify-center text-[#0C4FAB] shrink-0">
+                          <Check size={12} strokeWidth={3} />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="font-display font-semibold text-[14.5px] text-[#19507E] leading-tight">
+                            {it.title}
+                          </p>
+                          <p className="font-body text-[12.5px] text-[#5165AF] leading-relaxed mt-0.5">
+                            {it.desc}
+                          </p>
+                        </div>
+                      </motion.li>
+                    ))}
+                  </ul>
+
+                  {/* Stats row */}
+                  <div className="mt-8 pt-6 border-t border-[#DCE6F4] grid grid-cols-2 gap-4">
+                    <div>
+                      <p className="font-display font-bold text-[#0C4FAB] text-2xl tabular-nums leading-none">
+                        247
+                      </p>
+                      <p className="mt-1.5 font-body text-[11px] text-[#5165AF] uppercase tracking-widest">
+                        Teknisi terverifikasi
+                      </p>
+                    </div>
+                    <div>
+                      <p className="font-display font-bold text-[#0C4FAB] text-2xl tabular-nums leading-none">
+                        100%
+                      </p>
+                      <p className="mt-1.5 font-body text-[11px] text-[#5165AF] uppercase tracking-widest">
+                        Dana dilindungi
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Signature area */}
+                  <div className="mt-6 flex items-end justify-between">
+                    <div>
+                      <p className="font-body text-[10px] uppercase tracking-widest text-[#5165AF] font-semibold">
+                        Ditandatangani
+                      </p>
+                      <p
+                        className="font-display italic text-[#0C4FAB] text-xl mt-1"
+                        style={{ fontFamily: "'Plus Jakarta Sans', cursive" }}
+                      >
+                        JasaGo Team
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-body text-[10px] uppercase tracking-widest text-[#5165AF] font-semibold">
+                        Sejak
+                      </p>
+                      <p className="font-display font-bold text-[#19507E] text-lg tabular-nums mt-1">
+                        Medan · 2025
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Small "checked" badge */}
-                <div className="absolute bottom-6 left-6 flex items-center gap-2 bg-white border border-[#DCE6F4] rounded-2xl px-3 py-2 shadow-[0_10px_20px_-14px_rgba(12,79,171,0.35)]">
-                  <span className="w-6 h-6 rounded-lg bg-[#0C4FAB] text-white flex items-center justify-center">
-                    <Check size={13} strokeWidth={3} />
-                  </span>
-                  <span className="font-body text-xs font-semibold text-[#19507E]">
-                    Verifikasi teknisi selesai
-                  </span>
+                {/* Deco bottom perforation */}
+                <div
+                  aria-hidden
+                  className="h-4 bg-[repeating-linear-gradient(90deg,#F6F8FC_0,#F6F8FC_6px,transparent_6px,transparent_14px)] border-t border-[#DCE6F4]"
+                />
+              </motion.div>
+
+              {/* Small floating badge */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.6, rotate: -8 }}
+                whileInView={{ opacity: 1, scale: 1, rotate: -6 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.7, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute -top-4 -left-3 sm:-left-6 bg-white border border-[#DCE6F4] rounded-2xl pl-2.5 pr-4 py-2 shadow-[0_16px_32px_-14px_rgba(12,79,171,0.35)] flex items-center gap-2.5"
+              >
+                <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#3686E1] to-[#0C4FAB] flex items-center justify-center text-white">
+                  <BadgeCheck size={13} strokeWidth={2.5} />
+                </span>
+                <div>
+                  <p className="font-display font-bold text-[11px] text-[#19507E] leading-none">
+                    Diverifikasi
+                  </p>
+                  <p className="font-body text-[9.5px] text-[#5165AF] mt-0.5">
+                    Sistem escrow aktif
+                  </p>
                 </div>
-              </div>
-              <div className="absolute -bottom-4 -right-4 bg-white border border-[#DCE6F4] rounded-2xl px-5 py-4 shadow-[0_18px_40px_-20px_rgba(12,79,171,0.35)]">
-                <p className="font-body text-xs uppercase tracking-widest text-[#3686E1] font-semibold">
-                  Sejak
-                </p>
-                <p className="font-display font-bold text-2xl text-[#19507E] tabular-nums">
-                  Medan, 2025
-                </p>
-              </div>
+              </motion.div>
             </div>
           </motion.div>
 

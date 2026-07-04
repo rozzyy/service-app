@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, ShieldCheck, BadgeCheck, Wallet, Wind, Zap, Wrench } from "lucide-react";
+import { ArrowRight, ShieldCheck, BadgeCheck, Wallet, Check, Star } from "lucide-react";
 import LiveActivity from "@/components/landing/LiveActivity";
 
 const container = {
@@ -187,141 +187,213 @@ export default function Hero() {
               style={{ rotateX, rotateY, transformPerspective: 1200 }}
               className="relative will-change-transform"
             >
-              {/* Gradient panel */}
+              {/* Gradient panel backdrop */}
               <motion.div
                 className="absolute inset-0 translate-x-4 translate-y-6 rounded-[36px] bg-gradient-to-br from-[#3686E1] to-[#0C4FAB] opacity-95"
                 style={{ x: translateX, y: translateY }}
               />
-              {/* Illustrated composition (no photos) */}
-              <div className="relative rounded-[32px] overflow-hidden border border-white/30 shadow-[0_30px_80px_-30px_rgba(12,79,171,0.5)] bg-gradient-to-br from-[#3686E1] via-[#1e63c9] to-[#0C4FAB] h-[460px] sm:h-[540px]">
-                {/* Dot grid */}
+
+              {/* High-fidelity product composition */}
+              <div className="relative rounded-[32px] overflow-hidden border border-white/30 shadow-[0_30px_80px_-30px_rgba(12,79,171,0.5)] bg-gradient-to-br from-[#3686E1] via-[#1e63c9] to-[#0C4FAB] h-[520px] sm:h-[600px]">
+                {/* Ambient light */}
+                <div
+                  aria-hidden
+                  className="absolute -top-32 -right-24 w-80 h-80 rounded-full bg-white/20 blur-3xl"
+                />
+                <div
+                  aria-hidden
+                  className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-[#648ADA]/50 blur-3xl"
+                />
+
+                {/* Subtle grid lines */}
                 <svg
                   aria-hidden
-                  className="absolute inset-0 w-full h-full opacity-[0.18]"
+                  className="absolute inset-0 w-full h-full opacity-[0.08]"
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <defs>
-                    <pattern id="jg-dots" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
-                      <circle cx="1.5" cy="1.5" r="1.5" fill="#ffffff" />
+                    <pattern id="jg-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M40 0 L0 0 0 40" fill="none" stroke="#ffffff" strokeWidth="1" />
                     </pattern>
                   </defs>
-                  <rect width="100%" height="100%" fill="url(#jg-dots)" />
+                  <rect width="100%" height="100%" fill="url(#jg-grid)" />
                 </svg>
 
-                {/* Soft light orb */}
-                <div
-                  aria-hidden
-                  className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/25 blur-3xl"
-                />
-                <div
-                  aria-hidden
-                  className="absolute bottom-[-80px] left-[-40px] w-80 h-80 rounded-full bg-[#648ADA]/40 blur-3xl"
-                />
-
-                {/* Central stylised house */}
+                {/* Concentric radar rings */}
                 <svg
                   aria-hidden
-                  viewBox="0 0 220 220"
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[54%] w-[62%] max-w-[300px] opacity-90 jg-blob-slow"
+                  className="absolute right-[-100px] bottom-[-100px] w-[380px] h-[380px] opacity-[0.14]"
+                  viewBox="0 0 400 400"
                 >
-                  <defs>
-                    <linearGradient id="jg-house" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />
-                      <stop offset="1" stopColor="#DCE6F4" stopOpacity="0.65" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M110 18 L200 92 V196 A8 8 0 0 1 192 204 H28 A8 8 0 0 1 20 196 V92 Z"
-                    fill="url(#jg-house)"
-                    stroke="#ffffff"
-                    strokeOpacity="0.7"
-                    strokeWidth="2"
-                  />
-                  <rect x="86" y="128" width="48" height="72" rx="6" fill="#0C4FAB" opacity="0.85" />
-                  <rect x="42" y="112" width="28" height="28" rx="5" fill="#3686E1" opacity="0.85" />
-                  <rect x="152" y="112" width="28" height="28" rx="5" fill="#3686E1" opacity="0.85" />
-                  <circle cx="126" cy="164" r="2.5" fill="#F6F8FC" />
+                  {[80, 140, 200].map((r) => (
+                    <circle key={r} cx="200" cy="200" r={r} fill="none" stroke="#ffffff" strokeWidth="1.5" />
+                  ))}
                 </svg>
 
-                {/* Floating "Servis AC" card */}
+                {/* Main app card mockup */}
                 <motion.div
-                  initial={{ opacity: 0, y: -12, rotate: -6 }}
-                  animate={{ opacity: 1, y: 0, rotate: -4 }}
-                  transition={{ delay: 0.5, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute top-8 left-6 sm:left-8 bg-white/95 backdrop-blur-md border border-white/60 rounded-2xl px-4 py-3.5 shadow-[0_18px_36px_-18px_rgba(12,79,171,0.5)] flex items-center gap-3 w-[230px]"
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.35, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-x-6 sm:inset-x-10 top-8 sm:top-10 bottom-24 bg-white rounded-[24px] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.35)] border border-white/60 flex flex-col overflow-hidden"
                 >
-                  <span className="w-10 h-10 rounded-xl bg-[#F6F8FC] border border-[#DCE6F4] flex items-center justify-center text-[#0C4FAB]">
-                    <Wind size={18} strokeWidth={2.25} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-display font-semibold text-sm text-[#19507E] truncate">
-                      Servis AC dijadwalkan
-                    </p>
-                    <p className="font-body text-[11px] text-[#5165AF] mt-0.5 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] animate-pulse" />
-                      Teknisi menuju lokasi
-                    </p>
-                  </div>
-                </motion.div>
-
-                {/* Floating "Pembayaran aman" card */}
-                <motion.div
-                  initial={{ opacity: 0, y: 12, rotate: 8 }}
-                  animate={{ opacity: 1, y: 0, rotate: 5 }}
-                  transition={{ delay: 0.75, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute top-1/2 -right-2 sm:right-4 -translate-y-4 bg-white/95 backdrop-blur-md border border-white/60 rounded-2xl px-4 py-3.5 shadow-[0_18px_36px_-18px_rgba(12,79,171,0.5)] w-[210px]"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#3686E1] to-[#0C4FAB] flex items-center justify-center text-white">
-                      <ShieldCheck size={16} strokeWidth={2.25} />
-                    </span>
+                  {/* App header */}
+                  <div className="flex items-center justify-between px-5 pt-5">
                     <div>
-                      <p className="font-body text-[10px] uppercase tracking-widest text-[#5165AF]">
-                        Escrow aktif
+                      <p className="font-body text-[11px] uppercase tracking-widest text-[#5165AF] font-semibold">
+                        Pesanan aktif
                       </p>
-                      <p className="font-display font-semibold text-sm text-[#19507E]">
-                        Dana dijaga
+                      <p className="mt-1 font-display font-bold text-[#19507E] text-[15px]">
+                        #JG-2481 · Servis AC
                       </p>
                     </div>
+                    <span className="inline-flex items-center gap-1.5 bg-[#22c55e]/12 text-[#15803d] rounded-full px-2.5 py-1 font-body text-[10px] font-bold uppercase tracking-wider">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
+                      Aktif
+                    </span>
                   </div>
-                  <div className="mt-3 h-1.5 bg-[#F6F8FC] rounded-full overflow-hidden">
-                    <motion.span
-                      initial={{ width: "10%" }}
-                      animate={{ width: "72%" }}
-                      transition={{ delay: 1.3, duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
-                      className="block h-full bg-gradient-to-r from-[#3686E1] to-[#0C4FAB]"
-                    />
+
+                  {/* Divider */}
+                  <div className="mx-5 mt-4 border-t border-[#DCE6F4]" />
+
+                  {/* Technician row */}
+                  <div className="px-5 mt-4 flex items-center gap-3">
+                    <span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#3686E1] to-[#0C4FAB] flex items-center justify-center text-white font-display font-bold text-base">
+                      PB
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-display font-semibold text-[#19507E] text-sm">
+                        Pak Budi Santoso
+                      </p>
+                      <p className="font-body text-[11px] text-[#5165AF] flex items-center gap-1.5 mt-0.5">
+                        <BadgeCheck size={11} className="text-[#0C4FAB]" strokeWidth={2.6} />
+                        Teknisi terverifikasi · ★ 4,9
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-body text-[#5165AF] tabular-nums">
+                      2,4 km
+                    </span>
+                  </div>
+
+                  {/* Timeline */}
+                  <div className="px-5 mt-5">
+                    <div className="relative flex items-center justify-between">
+                      <div className="absolute left-3 right-3 top-1/2 -translate-y-1/2 h-[2px] bg-[#DCE6F4]" />
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: "70%" }}
+                        transition={{ delay: 1.1, duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-[#3686E1] to-[#0C4FAB]"
+                      />
+                      {["Dipesan", "Dibayar", "Menuju", "Selesai"].map((label, i) => (
+                        <div key={label} className="relative flex flex-col items-center">
+                          <motion.span
+                            initial={{ scale: 0.4, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            transition={{ delay: 0.9 + i * 0.15, duration: 0.5 }}
+                            className={`w-6 h-6 rounded-full flex items-center justify-center ring-[3px] ring-white ${
+                              i <= 2
+                                ? "bg-gradient-to-br from-[#3686E1] to-[#0C4FAB] text-white shadow-[0_4px_12px_-2px_rgba(12,79,171,0.5)]"
+                                : "bg-[#F6F8FC] border border-[#DCE6F4] text-[#5165AF]"
+                            }`}
+                          >
+                            {i <= 2 ? (
+                              <Check size={12} strokeWidth={3} />
+                            ) : (
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#5165AF]/50" />
+                            )}
+                          </motion.span>
+                          <span className="mt-2 font-body text-[9.5px] font-medium text-[#5165AF] uppercase tracking-wider">
+                            {label}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Price breakdown */}
+                  <div className="px-5 mt-6 space-y-2 flex-1">
+                    <div className="flex items-center justify-between font-body text-[13px]">
+                      <span className="text-[#5165AF]">Cuci AC 1 PK</span>
+                      <span className="text-[#19507E] tabular-nums font-medium">Rp85.000</span>
+                    </div>
+                    <div className="flex items-center justify-between font-body text-[13px]">
+                      <span className="text-[#5165AF]">Cek freon &amp; kelistrikan</span>
+                      <span className="text-[#19507E] tabular-nums font-medium">Rp10.000</span>
+                    </div>
+                    <div className="flex items-center justify-between font-body text-[12px]">
+                      <span className="text-[#5165AF] flex items-center gap-1.5">
+                        <Wallet size={11} className="text-[#0C4FAB]" />
+                        Biaya kunjungan
+                      </span>
+                      <span className="text-[#22c55e] font-semibold">Gratis</span>
+                    </div>
+                  </div>
+
+                  {/* Footer total */}
+                  <div className="mx-5 mt-4 mb-5 rounded-2xl bg-gradient-to-r from-[#F6F8FC] to-white border border-[#DCE6F4] px-4 py-3 flex items-center justify-between">
+                    <div>
+                      <p className="font-body text-[10px] uppercase tracking-widest text-[#5165AF] font-semibold">
+                        Total all-in
+                      </p>
+                      <p className="font-display font-bold text-[#0C4FAB] text-lg tabular-nums leading-tight">
+                        Rp95.000
+                      </p>
+                    </div>
+                    <div className="inline-flex items-center gap-1.5 bg-[#0C4FAB] text-white font-body text-[11px] font-semibold px-3 py-2 rounded-full">
+                      <ShieldCheck size={12} strokeWidth={2.4} />
+                      Dijamin
+                    </div>
                   </div>
                 </motion.div>
 
-                {/* Small floating icon tokens */}
-                <motion.span
-                  initial={{ opacity: 0, scale: 0.4 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 1, duration: 0.6 }}
-                  className="jg-blob absolute bottom-24 left-10 w-11 h-11 rounded-2xl bg-white/95 border border-white/60 flex items-center justify-center text-[#0C4FAB] shadow-[0_14px_30px_-14px_rgba(12,79,171,0.55)]"
+                {/* Floating rating chip (top-right, overlaps outside card) */}
+                <motion.div
+                  initial={{ opacity: 0, y: -12, x: 20 }}
+                  animate={{ opacity: 1, y: 0, x: 0 }}
+                  transition={{ delay: 0.85, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute top-4 right-3 sm:right-4 bg-white/95 backdrop-blur-md border border-white/60 rounded-2xl pl-3 pr-4 py-2.5 shadow-[0_18px_36px_-14px_rgba(0,0,0,0.35)] flex items-center gap-2.5 z-10"
                 >
-                  <Zap size={18} strokeWidth={2.4} />
-                </motion.span>
-                <motion.span
-                  initial={{ opacity: 0, scale: 0.4 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 1.15, duration: 0.6 }}
-                  className="jg-blob-slow absolute bottom-16 right-14 w-12 h-12 rounded-2xl bg-white/95 border border-white/60 flex items-center justify-center text-[#0C4FAB] shadow-[0_14px_30px_-14px_rgba(12,79,171,0.55)]"
-                >
-                  <Wrench size={20} strokeWidth={2.3} />
-                </motion.span>
+                  <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#3686E1] to-[#0C4FAB] flex items-center justify-center text-white">
+                    <Star size={14} strokeWidth={2.6} className="fill-white" />
+                  </span>
+                  <div>
+                    <p className="font-display font-bold text-[#19507E] text-sm leading-none tabular-nums">
+                      4,9
+                    </p>
+                    <p className="font-body text-[10px] text-[#5165AF] mt-0.5">
+                      1.240 ulasan
+                    </p>
+                  </div>
+                </motion.div>
 
-                {/* Bottom veil */}
-                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0C4FAB]/40 to-transparent" />
+                {/* Floating notification chip (bottom, overlaps outside card) */}
+                <motion.div
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1.15, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute bottom-5 right-4 sm:right-6 bg-white/95 backdrop-blur-md border border-white/60 rounded-2xl px-4 py-2.5 shadow-[0_18px_36px_-14px_rgba(0,0,0,0.35)] flex items-center gap-2.5 z-10"
+                >
+                  <span className="w-8 h-8 rounded-xl bg-[#F6F8FC] border border-[#DCE6F4] flex items-center justify-center text-[#0C4FAB]">
+                    <BadgeCheck size={15} strokeWidth={2.4} />
+                  </span>
+                  <div>
+                    <p className="font-display font-semibold text-[#19507E] text-[12px] leading-tight">
+                      Teknisi terverifikasi
+                    </p>
+                    <p className="font-body text-[10px] text-[#5165AF] mt-0.5">
+                      KTP &amp; sertifikasi tercatat
+                    </p>
+                  </div>
+                </motion.div>
               </div>
 
-              {/* Floating "harga" chip */}
+              {/* Floating "harga" chip (external, below panel) */}
               <motion.div
                 data-testid="hero-price-chip"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.9, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ delay: 1.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -4 }}
                 className="absolute -bottom-6 left-4 sm:left-8 bg-white border border-[#DCE6F4] rounded-2xl px-5 py-4 shadow-[0_20px_40px_-20px_rgba(12,79,171,0.35)] flex items-center gap-4"
               >
@@ -336,19 +408,6 @@ export default function Hero() {
                     Rp95.000
                   </p>
                 </div>
-              </motion.div>
-
-              {/* Floating badge */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1.1, duration: 0.7 }}
-                className="hidden sm:flex absolute -top-5 -right-4 bg-white border border-[#DCE6F4] rounded-full px-4 py-2 items-center gap-2 shadow-[0_14px_30px_-16px_rgba(12,79,171,0.35)]"
-              >
-                <span className="w-2 h-2 rounded-full bg-[#0C4FAB] animate-pulse" />
-                <span className="font-body text-xs font-semibold text-[#19507E]">
-                  Teknisi siap di lokasi Anda
-                </span>
               </motion.div>
             </motion.div>
           </motion.div>
