@@ -1,0 +1,222 @@
+{
+  "project_name": "JasaGo Landing Page",
+  "theme": "light",
+  "archetype": "Premium Editorial (Warm Trust) - Mapped to Brand Palette",
+  "design_philosophy": "Warm, reassuring, editorial, and human-centric. Avoid cold tech-SaaS tropes. Use generous whitespace, rounded geometries, soft drop shadows, and conversational Indonesian phrasing to reduce anxiety around hiring home technicians. The platform is the trusted mediator.",
+  "typography": {
+    "headings": {
+      "family": "Plus Jakarta Sans, sans-serif",
+      "weights": ["600", "700"],
+      "tracking": "tracking-tight",
+      "usage": "Use for all H1-H6, section titles, and highlighted numbers."
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "weights": ["400", "500"],
+      "tracking": "tracking-normal",
+      "usage": "Use for all paragraphs, labels, form inputs, and small text. For prices (Rp720.000) always add tabular-nums class."
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tighter text-[#19507E]",
+      "h2": "text-3xl sm:text-4xl font-semibold leading-snug tracking-tight text-[#19507E]",
+      "h3": "text-2xl sm:text-3xl font-semibold leading-snug text-[#19507E]",
+      "h4": "text-xl font-semibold leading-snug text-[#19507E]",
+      "body_large": "text-lg text-[#5165AF] leading-relaxed",
+      "body": "text-base text-[#5165AF] leading-relaxed",
+      "small": "text-sm text-[#5165AF]",
+      "overline": "text-sm font-bold uppercase tracking-widest text-[#3686E1]"
+    }
+  },
+  "colors": {
+    "primary": "#0C4FAB",
+    "primary_hover": "#19507E",
+    "accent": "#3686E1",
+    "highlight": "#648ADA",
+    "ink": "#19507E",
+    "muted": "#5165AF",
+    "background": "#F6F8FC",
+    "surface": "#FFFFFF",
+    "border": "#DCE6F4",
+    "danger": "#DC2626",
+    "warning": "#D97706",
+    "rules": [
+      "White text ONLY on #0C4FAB or #19507E. Do NOT use small white text on #3686E1 or #648ADA.",
+      "Background is #F6F8FC; surface is white.",
+      "Use #DC2626 (red) and #D97706 (yellow) ONLY for status or danger; otherwise stick to the blue palette."
+    ]
+  },
+  "spacing_and_layout": {
+    "section_padding": "py-20 md:py-32",
+    "container_padding": "px-4 sm:px-6 lg:px-8",
+    "container_max_width": "max-w-7xl mx-auto",
+    "gap_standard": "gap-8 md:gap-12",
+    "border_radius": {
+      "cards": "rounded-2xl",
+      "buttons": "rounded-full",
+      "images": "rounded-3xl"
+    },
+    "shadows": {
+      "subtle": "shadow-[0_4px_20px_-4px_rgba(12,79,171,0.08)]",
+      "hover": "hover:shadow-[0_12px_30px_-8px_rgba(12,79,171,0.15)] hover:-translate-y-1 transition-all duration-300"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#0C4FAB] text-white hover:bg-[#19507E] rounded-full px-8 py-4 font-semibold shadow-sm transition-all duration-300 inline-flex items-center justify-center data-testid='btn-primary'",
+      "secondary": "bg-white text-[#0C4FAB] border border-[#DCE6F4] hover:bg-[#F6F8FC] rounded-full px-8 py-4 font-semibold shadow-sm transition-all duration-300 inline-flex items-center justify-center data-testid='btn-secondary'",
+      "ghost": "text-[#0C4FAB] hover:bg-[#F6F8FC] rounded-full px-6 py-3 font-medium transition-all duration-300 inline-flex items-center data-testid='btn-ghost'"
+    },
+    "cards": {
+      "surface": "bg-white border border-[#DCE6F4] rounded-2xl p-6 md:p-8 shadow-[0_4px_20px_-4px_rgba(12,79,171,0.08)]"
+    },
+    "badges": {
+      "standard": "bg-[#E6F0FD] text-[#0C4FAB] rounded-full px-3 py-1 text-sm font-semibold inline-flex items-center gap-1.5"
+    }
+  },
+  "libraries": {
+    "icons": "lucide-react",
+    "animation": "framer-motion",
+    "ui": "shadcn/ui (Tailwind CSS based)"
+  },
+  "media": {
+    "hero_human": {
+      "url": "https://images.unsplash.com/photo-1649768870222-17848797d6b4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwyfHxhc2lhbiUyMGhhbmR5bWFuJTIwdGVjaG5pY2lhbnxlbnwwfHx8fDE3ODMxMzU2MDl8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Smiling Asian technician in uniform, arms crossed, radiating trust",
+      "usage": "Hero section visual, overlapping a soft blue gradient panel"
+    },
+    "home_cozy": {
+      "url": "https://images.unsplash.com/photo-1649083048770-82e8ffd80431?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwyfHxjb3p5JTIwbW9kZXJuJTIwaG9tZSUyMGludGVyaW9yfGVufDB8fHx8MTc4MzEzNTYwOHww&ixlib=rb-4.1.0&q=85",
+      "description": "Cozy modern living room interior",
+      "usage": "Background or accent image for the Brand Story / Kenapa JasaGo section"
+    },
+    "family_happy": {
+      "url": "https://images.pexels.com/photos/5082213/pexels-photo-5082213.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Cheerful Asian family enjoying bonding time in a cozy kitchen",
+      "usage": "Social proof or value pillar visualization (representing peace of mind)"
+    },
+    "technician_action": {
+      "url": "https://images.unsplash.com/photo-1649769069590-268b0b994462?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwxfHxhc2lhbiUyMGhhbmR5bWFuJTIwdGVjaG5pY2lhbnxlbnwwfHx8fDE3ODMxMzU2MDl8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Technician holding wrenches",
+      "usage": "Jadi Mitra recruitment section"
+    }
+  },
+  "blueprint": {
+    "navigation": {
+      "type": "sticky",
+      "behavior": "transparent to solid bg-white/90 backdrop-blur-md border-b border-[#DCE6F4] on scroll",
+      "logo": "Text 'JasaGo' in Plus Jakarta Sans text-2xl font-bold text-[#0C4FAB]",
+      "links": ["Cara Kerja", "Layanan", "Tentang", "Jadi Mitra", "Kontak"],
+      "cta": "Ajukan jasa (Button Primary)"
+    },
+    "sections": [
+      {
+        "id": "hero",
+        "layout": "Grid 2 columns on Desktop, Stack on Mobile",
+        "content": {
+          "heading": "Layanan datang. Urusan beres.",
+          "subheading": "Marketplace jasa terkelola dengan harga transparan dan teknisi terverifikasi di Medan. Anda duduk tenang, kami yang selesaikan.",
+          "ctas": ["Ajukan jasa sekarang", "Lihat cara kerja"],
+          "trust_strip": "⭐ 4.9/5 Rating | 🔒 Pembayaran Aman | 👷 Teknisi Terverifikasi"
+        },
+        "visual": "Soft blue gradient panel (#3686E1 to #0C4FAB) containing the hero_human image. Use organic blob shape mask or rounded-3xl for the image to make it friendly."
+      },
+      {
+        "id": "cara-kerja",
+        "title": "Cara Kerja",
+        "layout": "4 columns Grid (Desktop) or 2x2 Bento (Tablet), 1 col Mobile",
+        "cards": [
+          { "icon": "ClipboardList", "title": "1. Ajukan kebutuhan", "desc": "Ceritakan masalah di rumah atau bisnis Anda." },
+          { "icon": "Tag", "title": "2. Terima harga jelas", "desc": "Satu harga transparan di awal. Tanpa biaya tersembunyi." },
+          { "icon": "ShieldCheck", "title": "3. Bayar dengan aman", "desc": "Dana ditahan platform hingga pekerjaan selesai." },
+          { "icon": "Wrench", "title": "4. Teknisi datang & beres", "desc": "Teknisi terverifikasi kami selesaikan masalah Anda." }
+        ],
+        "styling": "Use cards.surface styling. Hover lift micro-interaction."
+      },
+      {
+        "id": "layanan",
+        "title": "Layanan Kami",
+        "layout": "Grid 2 or 3 columns",
+        "cards": [
+          { "icon": "Wind", "title": "Servis AC", "desc": "Cuci, perbaikan, dan bongkar pasang AC." },
+          { "icon": "Droplets", "title": "Ledeng & Sanitasi", "desc": "Pipa bocor, pompa air, dan saluran mampet." },
+          { "icon": "Zap", "title": "Listrik", "desc": "Instalasi, korsleting, dan perbaikan panel." },
+          { "icon": "Sparkles", "title": "Kebersihan", "desc": "Pembersihan rumah, sofa, dan disinfeksi." },
+          { "icon": "Tv", "title": "Elektronik", "desc": "Servis kulkas, mesin cuci, dan TV." },
+          { "icon": "Hammer", "title": "Perbaikan Rumah", "desc": "Pengecatan, atap bocor, dan tukang harian." }
+        ],
+        "styling": "Group in rounded-2xl boxes. Hover effect changes border to #648ADA and subtle lift."
+      },
+      {
+        "id": "kenapa-jasago",
+        "title": "Kenapa Memilih JasaGo",
+        "layout": "4 Trust Pillars, minimal icons, heavy emphasis on Typography",
+        "pillars": [
+          { "title": "Terpercaya", "desc": "Semua teknisi melewati seleksi dan verifikasi ketat." },
+          { "title": "Transparan", "desc": "Harga pasti di awal. Anda tak akan ditagih biaya kejutan." },
+          { "title": "Aman", "desc": "Sistem pembayaran escrow. Uang Anda aman sampai tuntas." },
+          { "title": "Tuntas", "desc": "Garansi layanan jika masalah belum selesai sepenuhnya." }
+        ]
+      },
+      {
+        "id": "tentang-jasago",
+        "title": "Kenapa JasaGo ada",
+        "layout": "Editorial side-by-side or wide storytelling text block",
+        "content": "Kami mengerti rasa was-was saat memanggil orang asing ke dalam rumah. Harga yang tiba-tiba membengkak, hasil kerja yang tak tuntas, hingga kekhawatiran soal keamanan keluarga. JasaGo lahir di Medan untuk menghapus semua kecemasan itu. Kami bukan sekadar perantara, kami adalah penjamin ketenangan Anda.",
+        "tagline": "Terpercaya sejak ketukan pertama.",
+        "visual": "home_cozy image with an offset background block in #DCE6F4"
+      },
+      {
+        "id": "nilai-kami",
+        "title": "Nilai yang Kami Pegang",
+        "layout": "Flex wrap or Masonry",
+        "items": ["Kepercayaan", "Kejelasan", "Ketuntasan", "Kepedulian", "Keamanan"],
+        "styling": "Pill-shaped badges or small subtle cards using text-[#0C4FAB] and bg-white"
+      },
+      {
+        "id": "jadi-mitra",
+        "layout": "CTA Banner with split content",
+        "content": {
+          "heading": "Bergabung jadi Mitra Teknisi",
+          "bullets": [
+            "Penghasilan lebih stabil",
+            "Sistem kerja fleksibel",
+            "Tanpa drama tawar menawar harga"
+          ],
+          "cta": "Daftar jadi mitra teknisi"
+        },
+        "styling": "Background #0C4FAB, Text White. Use technician_action image. Very empowering tone."
+      },
+      {
+        "id": "social-proof",
+        "layout": "Carousel or 3-column grid",
+        "metrics": ["1.200+ pekerjaan selesai", "Rating 4.9/5", "Melayani Medan & sekitarnya"],
+        "visual": "family_happy image accompanying the testimonials to reinforce 'peace of mind'."
+      },
+      {
+        "id": "faq",
+        "title": "Pertanyaan Umum",
+        "layout": "Accordion using Shadcn",
+        "questions": [
+          "Bagaimana sistem pembayarannya?",
+          "Apakah uang saya aman jika pekerjaan belum selesai?",
+          "Bagaimana jika teknisi tidak datang?",
+          "Di mana saja area layanan JasaGo?",
+          "Bagaimana cara menjadi mitra JasaGo?"
+        ]
+      },
+      {
+        "id": "footer",
+        "layout": "4 columns + bottom bar",
+        "content": {
+          "mandatory": "LAYANAN PENGADUAN KONSUMEN",
+          "links": ["Kebijakan Privasi", "Syarat & Ketentuan", "Media Sosial", "Area Layanan"],
+          "cta": "Butuh bantuan mendesak? Hubungi kami sekarang."
+        },
+        "styling": "Background #F6F8FC, text #5165AF, borders #DCE6F4. Logo #0C4FAB."
+      }
+    ]
+  },
+  "testing": {
+    "instructions": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case."
+  }
+}
