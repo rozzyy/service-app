@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, ShieldCheck, BadgeCheck, Wallet } from "lucide-react";
+import { ArrowRight, ShieldCheck, BadgeCheck, Wallet, Wind, Zap, Wrench } from "lucide-react";
 import LiveActivity from "@/components/landing/LiveActivity";
 
 const container = {
@@ -192,15 +192,128 @@ export default function Hero() {
                 className="absolute inset-0 translate-x-4 translate-y-6 rounded-[36px] bg-gradient-to-br from-[#3686E1] to-[#0C4FAB] opacity-95"
                 style={{ x: translateX, y: translateY }}
               />
-              {/* Image */}
-              <div className="relative rounded-[32px] overflow-hidden border border-white/40 shadow-[0_30px_80px_-30px_rgba(12,79,171,0.5)]">
-                <img
-                  src="https://images.unsplash.com/photo-1649768870222-17848797d6b4?crop=entropy&cs=srgb&fm=jpg&w=1200&q=80"
-                  alt="Teknisi JasaGo yang ramah dan siap membantu"
-                  loading="eager"
-                  className="w-full h-[440px] sm:h-[520px] object-cover"
+              {/* Illustrated composition (no photos) */}
+              <div className="relative rounded-[32px] overflow-hidden border border-white/30 shadow-[0_30px_80px_-30px_rgba(12,79,171,0.5)] bg-gradient-to-br from-[#3686E1] via-[#1e63c9] to-[#0C4FAB] h-[460px] sm:h-[540px]">
+                {/* Dot grid */}
+                <svg
+                  aria-hidden
+                  className="absolute inset-0 w-full h-full opacity-[0.18]"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <defs>
+                    <pattern id="jg-dots" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+                      <circle cx="1.5" cy="1.5" r="1.5" fill="#ffffff" />
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#jg-dots)" />
+                </svg>
+
+                {/* Soft light orb */}
+                <div
+                  aria-hidden
+                  className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/25 blur-3xl"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0C4FAB]/45 via-transparent to-transparent" />
+                <div
+                  aria-hidden
+                  className="absolute bottom-[-80px] left-[-40px] w-80 h-80 rounded-full bg-[#648ADA]/40 blur-3xl"
+                />
+
+                {/* Central stylised house */}
+                <svg
+                  aria-hidden
+                  viewBox="0 0 220 220"
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[54%] w-[62%] max-w-[300px] opacity-90 jg-blob-slow"
+                >
+                  <defs>
+                    <linearGradient id="jg-house" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />
+                      <stop offset="1" stopColor="#DCE6F4" stopOpacity="0.65" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M110 18 L200 92 V196 A8 8 0 0 1 192 204 H28 A8 8 0 0 1 20 196 V92 Z"
+                    fill="url(#jg-house)"
+                    stroke="#ffffff"
+                    strokeOpacity="0.7"
+                    strokeWidth="2"
+                  />
+                  <rect x="86" y="128" width="48" height="72" rx="6" fill="#0C4FAB" opacity="0.85" />
+                  <rect x="42" y="112" width="28" height="28" rx="5" fill="#3686E1" opacity="0.85" />
+                  <rect x="152" y="112" width="28" height="28" rx="5" fill="#3686E1" opacity="0.85" />
+                  <circle cx="126" cy="164" r="2.5" fill="#F6F8FC" />
+                </svg>
+
+                {/* Floating "Servis AC" card */}
+                <motion.div
+                  initial={{ opacity: 0, y: -12, rotate: -6 }}
+                  animate={{ opacity: 1, y: 0, rotate: -4 }}
+                  transition={{ delay: 0.5, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute top-8 left-6 sm:left-8 bg-white/95 backdrop-blur-md border border-white/60 rounded-2xl px-4 py-3.5 shadow-[0_18px_36px_-18px_rgba(12,79,171,0.5)] flex items-center gap-3 w-[230px]"
+                >
+                  <span className="w-10 h-10 rounded-xl bg-[#F6F8FC] border border-[#DCE6F4] flex items-center justify-center text-[#0C4FAB]">
+                    <Wind size={18} strokeWidth={2.25} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-display font-semibold text-sm text-[#19507E] truncate">
+                      Servis AC dijadwalkan
+                    </p>
+                    <p className="font-body text-[11px] text-[#5165AF] mt-0.5 flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] animate-pulse" />
+                      Teknisi menuju lokasi
+                    </p>
+                  </div>
+                </motion.div>
+
+                {/* Floating "Pembayaran aman" card */}
+                <motion.div
+                  initial={{ opacity: 0, y: 12, rotate: 8 }}
+                  animate={{ opacity: 1, y: 0, rotate: 5 }}
+                  transition={{ delay: 0.75, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute top-1/2 -right-2 sm:right-4 -translate-y-4 bg-white/95 backdrop-blur-md border border-white/60 rounded-2xl px-4 py-3.5 shadow-[0_18px_36px_-18px_rgba(12,79,171,0.5)] w-[210px]"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#3686E1] to-[#0C4FAB] flex items-center justify-center text-white">
+                      <ShieldCheck size={16} strokeWidth={2.25} />
+                    </span>
+                    <div>
+                      <p className="font-body text-[10px] uppercase tracking-widest text-[#5165AF]">
+                        Escrow aktif
+                      </p>
+                      <p className="font-display font-semibold text-sm text-[#19507E]">
+                        Dana dijaga
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-3 h-1.5 bg-[#F6F8FC] rounded-full overflow-hidden">
+                    <motion.span
+                      initial={{ width: "10%" }}
+                      animate={{ width: "72%" }}
+                      transition={{ delay: 1.3, duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+                      className="block h-full bg-gradient-to-r from-[#3686E1] to-[#0C4FAB]"
+                    />
+                  </div>
+                </motion.div>
+
+                {/* Small floating icon tokens */}
+                <motion.span
+                  initial={{ opacity: 0, scale: 0.4 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 1, duration: 0.6 }}
+                  className="jg-blob absolute bottom-24 left-10 w-11 h-11 rounded-2xl bg-white/95 border border-white/60 flex items-center justify-center text-[#0C4FAB] shadow-[0_14px_30px_-14px_rgba(12,79,171,0.55)]"
+                >
+                  <Zap size={18} strokeWidth={2.4} />
+                </motion.span>
+                <motion.span
+                  initial={{ opacity: 0, scale: 0.4 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 1.15, duration: 0.6 }}
+                  className="jg-blob-slow absolute bottom-16 right-14 w-12 h-12 rounded-2xl bg-white/95 border border-white/60 flex items-center justify-center text-[#0C4FAB] shadow-[0_14px_30px_-14px_rgba(12,79,171,0.55)]"
+                >
+                  <Wrench size={20} strokeWidth={2.3} />
+                </motion.span>
+
+                {/* Bottom veil */}
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0C4FAB]/40 to-transparent" />
               </div>
 
               {/* Floating "harga" chip */}

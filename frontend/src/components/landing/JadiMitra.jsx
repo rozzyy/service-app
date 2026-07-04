@@ -1,11 +1,17 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Wrench, Wind, Zap, Droplets } from "lucide-react";
 
 const BENEFITS = [
   "Dapat order langsung dari platform — tanpa cari customer sendiri.",
   "Dibayar dengan jumlah yang pasti setiap pekerjaan selesai.",
   "Pembayaran dijamin oleh platform, bukan customer perorangan.",
+];
+
+const FEED = [
+  { icon: Wind, label: "Servis AC — Medan Baru", tag: "Baru", price: "Rp210.000", color: "#0C4FAB" },
+  { icon: Zap, label: "Perbaikan listrik — Sunggal", tag: "Diambil", price: "Rp180.000", color: "#22c55e" },
+  { icon: Droplets, label: "Ledeng — Padang Bulan", tag: "Selesai", price: "Rp150.000", color: "#5165AF" },
 ];
 
 export default function JadiMitra() {
@@ -130,6 +136,7 @@ export default function JadiMitra() {
               </motion.div>
             </motion.div>
 
+            {/* Illustrated mitra dashboard mockup (no photos) */}
             <motion.div
               className="lg:col-span-5"
               initial={{ opacity: 0, x: 40 }}
@@ -138,13 +145,90 @@ export default function JadiMitra() {
               transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className="relative">
-                <div className="rounded-[28px] overflow-hidden border border-white/20 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.4)]">
-                  <img
-                    src="https://images.unsplash.com/photo-1649769069590-268b0b994462?crop=entropy&cs=srgb&fm=jpg&w=1000&q=80"
-                    alt="Mitra teknisi JasaGo yang siap bertugas"
-                    loading="lazy"
-                    className="w-full h-[380px] sm:h-[460px] object-cover"
-                  />
+                <div className="relative rounded-[28px] overflow-hidden border border-white/20 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.4)] bg-gradient-to-br from-white to-[#F6F8FC] p-6 sm:p-7 h-[420px] sm:h-[480px]">
+                  {/* Header */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#3686E1] to-[#0C4FAB] flex items-center justify-center text-white">
+                        <Wrench size={17} strokeWidth={2.3} />
+                      </span>
+                      <div>
+                        <p className="font-display font-bold text-sm text-[#19507E]">
+                          Panel Mitra
+                        </p>
+                        <p className="font-body text-[11px] text-[#5165AF] flex items-center gap-1.5">
+                          <span className="jg-pulse-dot" />
+                          Online
+                        </p>
+                      </div>
+                    </div>
+                    <span className="font-body text-[11px] text-[#5165AF] font-medium">
+                      Hari ini
+                    </span>
+                  </div>
+
+                  {/* Order feed */}
+                  <div className="mt-5 space-y-2.5">
+                    {FEED.map((row, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, x: 20 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.4 + i * 0.12, duration: 0.6 }}
+                        className="flex items-center gap-3 p-3 rounded-2xl bg-white border border-[#DCE6F4]"
+                      >
+                        <span className="w-9 h-9 rounded-xl bg-[#F6F8FC] border border-[#DCE6F4] flex items-center justify-center text-[#0C4FAB] shrink-0">
+                          <row.icon size={16} strokeWidth={2.2} />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="font-display font-semibold text-[13px] text-[#19507E] truncate">
+                            {row.label}
+                          </p>
+                          <p className="font-body text-[11px] text-[#5165AF] tabular-nums">
+                            {row.price}
+                          </p>
+                        </div>
+                        <span
+                          className="font-body text-[10px] font-semibold uppercase tracking-wider px-2 py-1 rounded-full shrink-0"
+                          style={{
+                            color: row.color,
+                            backgroundColor: `${row.color}18`,
+                          }}
+                        >
+                          {row.tag}
+                        </span>
+                      </motion.div>
+                    ))}
+                  </div>
+
+                  {/* Chart card */}
+                  <div className="mt-5 p-4 rounded-2xl bg-gradient-to-br from-[#F6F8FC] to-white border border-[#DCE6F4]">
+                    <div className="flex items-center justify-between">
+                      <p className="font-body text-[10px] text-[#5165AF] uppercase tracking-widest font-semibold">
+                        Total minggu ini
+                      </p>
+                      <p className="font-display font-bold text-[#0C4FAB] tabular-nums text-base">
+                        Rp2.480.000
+                      </p>
+                    </div>
+                    <div className="mt-3 flex items-end gap-1.5 h-12">
+                      {[35, 55, 48, 72, 60, 90, 78].map((h, i) => (
+                        <motion.span
+                          key={i}
+                          initial={{ height: 4 }}
+                          whileInView={{ height: `${h}%` }}
+                          viewport={{ once: true }}
+                          transition={{
+                            delay: 0.8 + i * 0.06,
+                            duration: 0.7,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                          className="flex-1 rounded-t-md bg-gradient-to-t from-[#3686E1] to-[#0C4FAB]"
+                        />
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
                 <motion.div
@@ -161,7 +245,9 @@ export default function JadiMitra() {
                   <p className="font-display font-bold text-xl text-[#0C4FAB] tabular-nums">
                     Rp180.000 – Rp650.000
                   </p>
-                  <p className="font-body text-[11px] text-[#5165AF]">per pekerjaan</p>
+                  <p className="font-body text-[11px] text-[#5165AF]">
+                    per pekerjaan
+                  </p>
                 </motion.div>
               </div>
             </motion.div>
